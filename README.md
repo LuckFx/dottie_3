@@ -6,7 +6,9 @@ A small, invented museum for events that didn't quite occur. Wander three rooms,
 
 ## Visit
 
-Download or clone this repository and open `index.html` in a browser. Or serve the folder as-is (for example with `python -m http.server 8000`) and visit `http://localhost:8000`. No dependencies, accounts, API keys, or network access are needed to run it. A local server is preferable if you want reliable cabinet storage; file URL storage behavior varies by browser.
+Download [`visit.html`](visit.html) (on GitHub, use **Download raw file** on its file page), then open the saved file in your browser. This single file contains the whole museum; you do not need to download the other files, install anything, sign in, or be online.
+
+You can also download or clone the full repository and open `index.html`. For more reliable cabinet storage, run `python -m http.server 8000` from the repository folder and visit `http://localhost:8000` at the same address each time. File URL storage behavior varies by browser. If a browser does not keep the cabinet on reload, export your labels before you close it.
 
 - **Floor plan** takes you to any of the three galleries.
 - **Keep in my cabinet** saves a copy of the label. Use the same button again to remove it.
@@ -22,5 +24,7 @@ The twelve objects, their labels, and their vector illustrations are original an
 Use normal browser navigation: Tab to move, Enter to follow a link, and browser Back to revisit a view. No audio or visual motion is required to understand an exhibit.
 
 ## Developer check
+
+After changing a modular source file, run `python tools/standalone.py` from the repository root to regenerate `visit.html`. Run `python tools/standalone.py --check` to verify it matches the sources byte for byte. The builder uses only Python 3 standard library modules.
 
 `python tests/smoke.py` runs the browser checks with Python Playwright and its Chromium installation. Set `CHROMIUM` to an existing Chromium binary to use that instead. The test starts its own loopback server and also verifies opening the museum directly from disk. No deployment is required.
